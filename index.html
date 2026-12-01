@@ -1,1 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Имя Фамилия — Портфолио</title>
+    <style>
+        /* Базовые настройки и переменные */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Главный блок (Hero) */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .socials a {
+            color: var(--text-main);
+            background: var(--card-bg);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid #334155;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .socials a:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        /* Общие стили секций */
+        section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Сетка карточек для стека, сертификатов и портфолио */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Теги технологий */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo"><strong>VA</strong></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#me">Me</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Первый экран -->
+    <div id="home" class="hero">
+        <h1>Имя Фамилия</h1>
+        <h2>Flutter Developer • Backend Engineer • Game Developer</h2>
+        <div class="socials">
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+
+    <!-- Секция: О себе -->
+    <section id="me">
+        <h3>ME</h3>
+        <div class="card">
+            <p>Краткий рассказ о вашем опыте, специализации, подходе к разработке и профессиональных целях.</p>
+        </div>
+    </section>
+
+    <!-- Секция: Технологический стек -->
+    <section id="stack">
+        <h3>STACK</h3>
+        <div class="tags">
+            <span class="tag">Dart / Flutter</span>
+            <span class="tag">Python / Node.js</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Unity / C#</span>
+            <span class="tag">Git</span>
+        </div>
+    </section>
+
+    <!-- Секция: Сертификаты -->
+    <section id="certificates">
+        <h3>CERTIFICATES</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Название сертификата 1</h4>
+                <p>Организация • Год получения</p>
+            </div>
+            <div class="card">
+                <h4>Название сертификата 2</h4>
+                <p>Организация • Год получения</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Портфолио -->
+    <section id="portfolio">
+        <h3>PORTFOLIO</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Проект 1</h4>
+                <p>Описание задачи, используемых технологий и ссылка на репозиторий или демо.</p>
+            </div>
+            <div class="card">
+                <h4>Проект 2</h4>
+                <p>Описание задачи, используемых технологий и ссылка на репозиторий или демо.</p>
+            </div>
+            <div class="card">
+                <h4>Проект 3</h4>
+                <p>Описание задачи, используемых технологий и ссылка на репозиторий или демо.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и подвал -->
+    <footer id="contact">
+        <p>Связаться со мной: email@example.com | Telegram: @username</p>
+    </footer>
+
+</body>
+</html>
